@@ -8,8 +8,8 @@ jobs:
       - name: Hantar emel ujian
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          FROM: noreply@domain-anda.com
-          TO: emel-anda@contoh.com
+          FROM: onboarding@resend.dev
+          TO: itsupport@zbgroup.my
         run: |
           printf 'From: %s\nTo: %s\nSubject: Ujian SMTP dari GitHub\n\nSMTP Resend berfungsi.\n' "$FROM" "$TO" > mail.txt
           curl --fail --show-error --crlf \
