@@ -1,0 +1,20 @@
+name: Test SMTP Resend
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hantar emel ujian
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          FROM: noreply@domain-anda.com
+          TO: emel-anda@contoh.com
+        run: |
+          printf 'From: %s\nTo: %s\nSubject: Ujian SMTP dari GitHub\n\nSMTP Resend berfungsi.\n' "$FROM" "$TO" > mail.txt
+          curl --fail --show-error --crlf \
+            --url smtps://smtp.resend.com:465 \
+            --user "resend:$RESEND_API_KEY" \
+            --mail-from "$FROM" \
+            --mail-rcpt "$TO" \
+            --upload-file mail.txt
